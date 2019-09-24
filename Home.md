@@ -14,7 +14,7 @@ The [Niryo One Studio](https://niryo.com/download/) can be used to connect to a 
 
 Each robot has its own hostname setup, you can find it on a sticker on one side of the robot (format: *niryo-x*). You should be able to find the robot's IP by running `nslookup [*niryo-x*]`. At this point, you can edit your /etc/hosts file and add the robot's IP and hostname.
 
-To setup proper ROS communication between the robot and your local machine run `export ROS_MASTER_URI=http://**niryo IP or hostname**:11311` and `export ROS_IP=**local machine's IP**` or `export ROS_IP=**local machine's hostname**`. This has to be done in every new terminal you bring up.
+To setup proper ROS communication between the robot and your local machine run `export ROS_MASTER_URI=http://**niryo IP or hostname**:11311` and `export ROS_IP=**local machine's IP**` or `export ROS_HOSTNAME=**local machine's hostname**`. This has to be done in every new terminal you bring up.
 
 ## Remote move-group launch
 To run move-group on your local machine, run `roslaunch niryo_one_bringup robot_commander.launch simulation_mode:=true` **TODO push edited robot_commander to get rid of potentially confusing argument passing**.
