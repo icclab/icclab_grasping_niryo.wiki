@@ -1,13 +1,15 @@
 # Welcome to the icclab_grasping_niryo wiki!
-This repository has the base scripts for the Niryo-One robot ([official docs](https://niryo.com/docs/niryo-one/)). It allows us to run a grasping demo in-the-real using the [Grasp Detection Library](https://github.com/atenpas/gpd/tree/forward) for the grasp generation.
+This repository has the base scripts for the Niryo-One robot ([official docs](https://niryo.com/docs/niryo-one/)). It allows us to run a grasping demo in-the-real using the [Grasp Detection Library](https://github.com/atenpas/gpd/tree/forward) for the grasp generation and [aruco markers](http://wiki.ros.org/ar_track_alvar) for camera pose estimation.
 
-## Important!!!
+## !!!Important!!!
 To run the demo the irlab_point_cloud_filtering repo should track the master branch. On the `robopaas/rosdocked-kinetic-workspace-included` image the repo may be tracking the two_pcl_filtering branch. Please check the local repo's branch and `git checkout master` if necessary.
 
 Additionally, the files `on_robot_calibrate_arm.py`, `on_robot_learning_mode.py` and `on_robot_motors_on.py` should be copied to the robot and executed there when needed.
 1. `on_robot_calibrate_arm.py`: Used to calibrate the arm before using.
 2. `on_robot_learning_mode.py`: Used to turn the motors off.
 3. `on_robot_motors_on.py`: Used to turn the motors on, **otherwise the arm can't execute any trajectories**.
+
+**Any other python script mentioned in this wiki is located in ~/icclab_grasping_niryo/scripts**
 
 ## Networking setup
 The [Niryo One Studio](https://niryo.com/download/) can be used to connect to a WiFi network. You can find more information on the Niryo One docs.
@@ -17,5 +19,10 @@ Each robot has its own hostname setup, you can find it on a sticker on one side 
 To setup proper ROS communication between the robot and your local machine run `export ROS_MASTER_URI=http://**niryo IP or hostname**:11311` and `export ROS_IP=**local machine's IP**` or `export ROS_HOSTNAME=**local machine's hostname**`. This has to be done in every new terminal you bring up.
 
 ## Remote move-group launch
-To run move-group on your local machine, run `roslaunch niryo_one_bringup robot_commander.launch simulation_mode:=true` **TODO push edited robot_commander to get rid of potentially confusing argument passing**.
+First you need to disable move_group from launching when bringing up the robot. For that go into the niryo_one_bringup/launch directory and disable the robot_commander.launch file by putting everything inside comment brackets. You'll need to restart the robot after this. To run move-group on your local machine, run `roslaunch niryo_one_bringup robot_commander.launch simulation_mode:=true` **TODO push edited robot_commander to get rid of potentially confusing argument passing**.
 
+## Camera pose calibration
+Any time you move the camera or robot you will need to recalibrate to get the correct pose with respect to the robot. To do this first `roslaunch icclab_grasping_niryo camera_niryo.launch` and then `python calibrate_camera.py`. This will launch a transform listener, which will in turn save the *robot to camera* transformation parameters and  store them in *camera_params.yaml* for later use. If the camera and the robot are not moved between runs, then you can skip this procedure. Also, note that the markers are not really needed after the calibration.
+
+## Grasping demo
+To run the demo start with `roslaunch icclab_grasping_niryo niryo_one_aruco_view_gpd.launch`. Then run `python test_camera.py`, which will create a transform broadcaster using the *camera_params.yaml* file. After this all that remains is `python pick_and_place_niryo.py`. The neural net inference takes a while, so please be patient. After that the arm should grasp the object and then place it.
