@@ -26,3 +26,14 @@ Any time you move the camera or robot you will need to recalibrate to get the co
 
 ## Grasping demo
 To run the demo start with `roslaunch icclab_grasping_niryo niryo_one_aruco_view_gpd.launch`. Then run `python test_camera.py`, which will create a transform broadcaster using the *camera_params.yaml* file. After this all that remains is `python pick_and_place_niryo.py`. The neural net inference takes a while, so please be patient. After that the arm should grasp the object and then place it.
+
+## TL;DR
+1. Calibrate arm
+2. Setup connection between robot and remote machine
+3. Switch branch of **irlab_point_cloud_filtering** to master, `catkin build` from *~/catkin_ws/* and source *~/catkin_ws/devel/setup.bash*
+4. (Optional) `roslaunch niryo_one_bringup robot_commander.launch` from local machine / cloud
+5. (Optional) `roslaunch icclab_grasping_niryo camera_niryo.launch` for the camera calibration
+6. (Optional) `python calibrate_camera.py` in /icclab_grasping_niryo/scripts/ then kill camera_niryo.launch
+7. `roslaunch icclab_grasping_niryo niryo_one_aruco_view_gpd.launch`
+8. `python test_camera.py`in /icclab_grasping_niryo/scripts/
+9. `python pick_and_place_niryo.py` in /icclab_grasping_niryo/scripts/
