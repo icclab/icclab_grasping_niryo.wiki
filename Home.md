@@ -9,6 +9,8 @@ Additionally, the files `on_robot_calibrate_arm.py`, `on_robot_learning_mode.py`
 2. `on_robot_learning_mode.py`: Used to turn the motors off.
 3. `on_robot_motors_on.py`: Used to turn the motors on, **otherwise the arm can't execute any trajectories**.
 
+We're using the realsense D415 for this demo. If you encounter any problems, check *realsense_info.txt* on the main *icclab_grasping_niryo* directory, it might be of some help.
+
 **Any other python script mentioned in this wiki is located in ~/icclab_grasping_niryo/scripts**
 
 ## Networking setup
