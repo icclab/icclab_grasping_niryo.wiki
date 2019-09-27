@@ -1,6 +1,13 @@
 # Welcome to the icclab_grasping_niryo wiki!
 This repository has the base scripts for the Niryo-One robot ([official docs](https://niryo.com/docs/niryo-one/)). It allows us to run a grasping demo in-the-real using the [Grasp Detection Library](https://github.com/atenpas/gpd/tree/forward) for the grasp generation and [aruco markers](http://wiki.ros.org/ar_track_alvar) for camera pose estimation.
 
+## Packages used
+* [GPD](https://github.com/icclab/gpd/tree/forward)
+* [aruco markers](http://wiki.ros.org/ar_track_alvar)
+* [irlab_point_cloud_filtering](https://github.com/icclab/irlab_point_cloud_filtering)
+* [niryo_one_ros](https://github.com/icclab/niryo_one_ros)
+* [rosdocked-irlab](https://github.com/icclab/rosdocked-irlab) (used to build docker image with all dependencies included)
+
 ## !!!Important!!!
 To run the demo the irlab_point_cloud_filtering repo should track the master branch. On the `robopaas/rosdocked-kinetic-workspace-included` image the repo may be tracking the two_pcl_filtering branch. Please check the local repo's branch and `git checkout master` if necessary.
 
@@ -8,6 +15,17 @@ Additionally, the files `on_robot_calibrate_arm.py`, `on_robot_learning_mode.py`
 1. `on_robot_calibrate_arm.py`: Used to calibrate the arm before using.
 2. `on_robot_learning_mode.py`: Used to turn the motors off.
 3. `on_robot_motors_on.py`: Used to turn the motors on, **otherwise the arm can't execute any trajectories**.
+
+If the robot cannot keep the joints still while in learning mode, edit *on_robot_calibrate_arm.py* to disable learning mode. Specifically edit the *niryo_demo()* function into the following:
+
+```
+def niryo_demo():
+	rospy.init_node('moveit_niryo_robot')
+
+	n = NiryoOne()
+	n.calibrate_auto()
+	n.activate_learning_mode(False)
+```
 
 We're using the realsense D415 for this demo. If you encounter any problems, check *realsense_info.txt* on the main *icclab_grasping_niryo* directory, it might be of some help.
 
