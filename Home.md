@@ -47,6 +47,9 @@ Any time you move the camera or robot you will need to recalibrate to get the co
 ## Grasping demo
 To run the demo start with `roslaunch icclab_grasping_niryo niryo_one_aruco_view_gpd.launch`. Then run `python test_camera.py`, which will create a transform broadcaster using the *camera_params.yaml* file. After this all that remains is `python pick_and_place_niryo.py`. The neural net inference takes a while, so please be patient. After that the arm should grasp the object and then place it.
 
+## After the demo
+You can run the demo as many times as you want, all you need to do is rerun `python pick_and_place.py`. If for some reason the gripper is in the camera's filed of view, you'll need to move it out of the way using the moveit Rviz plugin. Go into the planning tab, *Select Start State* then choose *current* on the drop-down list, 'Select Goal State' then select *resting* on the drop-down list. Finally, click on *Plan*, check if the trajectory looks ok and then click *Execute*.
+
 ## TL;DR
 1. Calibrate arm
 2. Setup connection between robot and remote machine
