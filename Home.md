@@ -57,6 +57,7 @@ You can run the demo as many times as you want, all you need to do is rerun `pyt
 4. (Optional) `roslaunch niryo_one_bringup robot_commander.launch` from local machine / cloud
 5. (Optional) `roslaunch icclab_grasping_niryo camera_niryo.launch` for the camera calibration
 6. (Optional) `python calibrate_camera.py` in */icclab_grasping_niryo/scripts/* then kill camera_niryo.launch
-7. `roslaunch icclab_grasping_niryo niryo_one_aruco_view_gpd.launch`
-8. `python test_camera.py`in */icclab_grasping_niryo/scripts/*
-9. `python pick_and_place_niryo.py` in */icclab_grasping_niryo/scripts/*
+7. After the calibration is done, you can kill *niryo_camera.launch*.
+8. `roslaunch icclab_grasping_niryo niryo_one_aruco_view_gpd.launch`
+9. `python test_camera.py`in */icclab_grasping_niryo/scripts/*
+10.`python pick_and_place_niryo.py` in */icclab_grasping_niryo/scripts/*
