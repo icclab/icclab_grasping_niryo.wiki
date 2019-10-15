@@ -61,3 +61,49 @@ You can run the demo as many times as you want, all you need to do is rerun `pyt
 8. `roslaunch icclab_grasping_niryo niryo_one_aruco_view_gpd.launch`
 9. `python test_camera.py`in */icclab_grasping_niryo/scripts/*
 10.`python pick_and_place_niryo.py` in */icclab_grasping_niryo/scripts/*
+
+## Another approach is run the demo files
+
+Add to bashrc of your laptop:
+```
+ source ~/catkin_ws/devel/setup.bash
+```
+and
+```
+export ROS_MASTER_URI=http://niryo-1:11311
+```
+
+source it with the command bellow(it won't hurt):
+```
+. ~/.bashrc
+```
+For the demo:
+
+on the robot run:
+```
+./calibrate_arm.py
+```
+These launch files are located in the package icclab_grasping_niryo
+then on your laptop run:
+
+```
+roslaunch icclab_grasping_niryo moveit_and_camera.launch 
+```
+
+open a New terminal (usually ctr-T or ctr-shift-T) and do
+```
+roslaunch icclab_grasping_niryo calibrate_camera.launch
+```
+wait for it and press Ctrl-C when it is done 
+
+start rviz and the grasping and the point cloud filtering and the camera transformation with the command bellow:
+```
+roslaunch icclab_grasping_niryo rviz_camera_trans.launch &
+```
+the and symbol is to put it on the background
+
+Press Ctrl+L to clean screen and on the same terminal launch gpd:
+```
+roslaunch icclab_grasping_niryo start_gpd.launch
+```
+You should be able to see the robot arm grasping an available item  
